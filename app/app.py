@@ -24,26 +24,25 @@ def load_pickle(path):
 # تحميل الموديل والمقاييس
 try:
     model = tf.keras.models.load_model(MODEL_PATH, compile=False)
-    logging.info("✅ Model loaded successfully.")
+    logging.info(" Model loaded successfully.")
 except Exception as e:
-    logging.error(f"❌ Failed to load model: {e}")
+    logging.error(f" Failed to load model: {e}")
     model = None
 
 try:
     scaler_X = load_pickle(SCALER_X_PATH)
-    logging.info("✅ Scaler_X loaded successfully.")
+    logging.info("Scaler_X loaded successfully.")
 except Exception as e:
-    logging.error(f"❌ Failed to load scaler_X: {e}")
+    logging.error(f" Failed to load scaler_X: {e}")
     scaler_X = None
 
 try:
     scaler_y = load_pickle(SCALER_Y_PATH)
-    logging.info("✅ Scaler_y loaded successfully.")
+    logging.info(" Scaler_y loaded successfully.")
 except Exception as e:
-    logging.warning(f"⚠️ Failed to load scaler_y: {e}")
+    logging.warning(f" Failed to load scaler_y: {e}")
     scaler_y = None
 
-# ✅ الترتيب الجديد للمدخلات
 FEATURE_ORDER = [
     "GHI",
     "DNI",
@@ -75,7 +74,6 @@ def predict():
         if not data:
             return jsonify({"error": "no JSON body"}), 400
 
-        # استخراج القيم المطلوبة بنفس الترتيب الجديد
         try:
             X_values = [float(data[feat]) for feat in FEATURE_ORDER]
         except KeyError as e:
@@ -104,5 +102,7 @@ def predict():
         logging.error("Prediction error: %s", traceback.format_exc())
         return jsonify({"error": str(e)}), 500
 
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
